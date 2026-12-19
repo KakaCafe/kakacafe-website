@@ -25,7 +25,7 @@ export default function OrderOnlineModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
           {/* Backdrop click to close */}
           <motion.div
             className="absolute inset-0"
@@ -37,7 +37,7 @@ export default function OrderOnlineModal({ isOpen, onClose }) {
 
           {/* Modal Container */}
           <motion.div
-            className="relative w-full max-w-xl bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10 my-auto"
+            className="relative w-full max-w-xl max-h-[90dvh] flex flex-col bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10 my-auto"
             initial={{ opacity: 0, scale: 0.9, y: 25 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 25 }}
@@ -76,7 +76,7 @@ export default function OrderOnlineModal({ isOpen, onClose }) {
             </div>
 
             {/* Modal Body: 3 Options (Zomato, Swiggy, Call Us) */}
-            <div className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="p-5 sm:p-6 space-y-4 flex-1 min-h-0 overflow-y-auto">
               {/* Option 1: Zomato */}
               <a
                 href={ZOMATO_URL}
