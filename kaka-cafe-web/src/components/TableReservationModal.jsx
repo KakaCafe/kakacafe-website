@@ -1,21 +1,21 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, Clock, Users, MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 
 export default function TableReservationModal({ isOpen, onClose }) {
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
-  const [guests, setGuests] = useState('2-4 Guests');
-  const [seating, setSeating] = useState('Garden Patio (Gravel Seating)');
+  const [guests, setGuests] = useState('2-4 Guests (Family / Friends)');
+  const [seating, setSeating] = useState('Garden Patio (Gravel & Red Umbrellas)');
   const [date, setDate] = useState('');
-  const [time, setTime] = useState('1:00 PM');
-  const [dietary, setDietary] = useState('Standard Pure Veg');
+  const [time, setTime] = useState('13:00');
+  const [dietary, setDietary] = useState('Standard Pure Veg (Desi Ghee)');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      const { default: confetti } = await import('canvas-confetti');
       confetti({
         particleCount: 70,
         spread: 60,
@@ -33,7 +33,7 @@ export default function TableReservationModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-kaka-charcoal/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-kaka-charcoal/80 backdrop-blur-md">
           <motion.div
             className="absolute inset-0"
             initial={{ opacity: 0 }}
@@ -43,7 +43,7 @@ export default function TableReservationModal({ isOpen, onClose }) {
           />
 
           <motion.div
-            className="relative w-full max-w-lg bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-lg max-h-[90dvh] flex flex-col bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -71,7 +71,7 @@ export default function TableReservationModal({ isOpen, onClose }) {
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 flex-1 min-h-0 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-kaka-charcoal mb-1">

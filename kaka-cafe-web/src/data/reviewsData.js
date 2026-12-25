@@ -1,4 +1,4 @@
-export const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Kaka+Cafe+Reviews";
+export const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Kaka+Cafe+Yelahanka+Reviews";
 
 export const RATING_SUMMARY = {
   rating: 4.8,
@@ -67,14 +67,14 @@ export const GALLERY_PHOTOS = [
     id: 'g-2',
     title: 'Night Garden Courtyard Seating',
     subtitle: 'Gravel garden under red umbrellas & sparkling fairy lights',
-    src: '/assets/IMG_8934.JPG',
+    src: '/assets/night-garden-courtyard-seating-yelahanka.webp',
     category: 'Ambiance'
   },
   {
     id: 'g-3',
     title: 'Rajasthani Folk Puppet & Royal Decor',
     subtitle: 'Warm cultural hospitality in the Kaka Cafe dining hall',
-    src: '/assets/IMG_8946.JPG.jpeg',
+    src: '/assets/rajasthani-folk-puppet-decor-kaka-cafe.webp',
     category: 'Heritage'
   },
   {
@@ -88,56 +88,56 @@ export const GALLERY_PHOTOS = [
     id: 'g-5',
     title: 'Outdoor Garden Patio with Green Canopy',
     subtitle: 'Relaxing daytime cafe hangout beside Sobha Althea',
-    src: '/assets/IMG_7936.PNG',
+    src: '/assets/outdoor-garden-patio-sobha-althea-yelahanka.webp',
     category: 'Ambiance'
   },
   {
     id: 'g-6',
     title: 'Khamma Ghani Welcome Arch',
     subtitle: 'Traditional Rajputana mirror work and floral entrance border',
-    src: '/assets/IMG_9032.JPG',
+    src: '/assets/khamma-ghani-welcome-arch-kaka-cafe.webp',
     category: 'Heritage'
   },
   {
     id: 'g-7',
     title: 'Simmering Dudh Sev Tamatar',
     subtitle: 'Marwari household delicacy in velvety milk gravy',
-    src: '/assets/dudh_sev_tamatar.jpg',
+    src: '/assets/dudh_sev_tamatar.webp',
     category: 'Food'
   },
   {
     id: 'g-8',
     title: 'Crisp Ajwain Dal Pakwaan Discs',
     subtitle: 'Sindhi comfort breakfast with tempered chana dal & chutneys',
-    src: '/assets/dal_pakwaan.jpg',
+    src: '/assets/dal_pakwaan.webp',
     category: 'Food'
   },
   {
     id: 'g-9',
     title: "Kaka's Melted Cheese Special Paratha",
     subtitle: 'Molten cheese stuffed paratha with butter & curd',
-    src: '/assets/cheese_paratha_melt.jpg',
+    src: '/assets/cheese_paratha_melt.webp',
     category: 'Food'
   },
   {
     id: 'g-10',
     title: 'Crispy Street Starters & Munchies Platter',
     subtitle: 'Golden samosas, paneer pakodas & tangy chutneys',
-    src: '/assets/crispy_starters_chaat.jpg',
+    src: '/assets/crispy_starters_chaat.webp',
     category: 'Food'
   },
   {
     id: 'g-11',
     title: 'Royal Saffron Gulab Jamuns',
     subtitle: 'Warm soft gulab jamuns in fragrant cardamom-saffron syrup',
-    src: '/assets/gulab_jamun_dessert.jpg',
+    src: '/assets/gulab_jamun_dessert.webp',
     category: 'Food'
   },
   {
     id: 'g-12',
     title: 'Chilled Kesar Kulhad Lassi',
     subtitle: 'Creamy thick yogurt lassi crowned with fresh malai and nuts',
-    src: '/assets/kesar_kulhad_lassi.jpg',
+    src: '/assets/kesar_kulhad_lassi.webp',
     category: 'Food'
   }
 ];

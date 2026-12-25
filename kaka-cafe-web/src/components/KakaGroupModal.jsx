@@ -8,7 +8,7 @@ export default function KakaGroupModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-kaka-charcoal/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-kaka-charcoal/80 backdrop-blur-md">
           {/* Backdrop click to close */}
           <motion.div
             className="absolute inset-0"
@@ -20,7 +20,7 @@ export default function KakaGroupModal({ isOpen, onClose }) {
 
           {/* Modal Container */}
           <motion.div
-            className="relative w-full max-w-2xl bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10 my-auto"
+            className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col bg-kaka-cream rounded-3xl border-2 border-kaka-gold shadow-2xl overflow-hidden z-10 my-auto"
             initial={{ opacity: 0, scale: 0.9, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 30 }}
@@ -59,7 +59,7 @@ export default function KakaGroupModal({ isOpen, onClose }) {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 md:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+            <div className="p-5 sm:p-6 md:p-8 space-y-6 flex-1 min-h-0 overflow-y-auto">
               {/* Highlight paragraph from prompt */}
               <div className="p-5 bg-kaka-parchment/60 rounded-2xl border border-kaka-gold/40 text-kaka-charcoal leading-relaxed text-sm md:text-base font-medium relative">
                 <div className="absolute -top-3 left-6 px-3 py-0.5 bg-kaka-terracotta text-white text-[11px] font-bold rounded-full uppercase tracking-wider">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Utensils, ChevronRight, X, ArrowUpRight, Flame } from 'lucide-react';
 import PolymorphicFoodFrame from './PolymorphicFoodFrame';
@@ -28,7 +29,7 @@ const OFFERING_TILES = [
     categoryName: 'Hearty Punjabi Rasoi & North Indian Curries',
     h3: 'Authentic Punjabi Food, Rich Paneer Gravies & Classic Dals',
     profile: 'Slow-simmered onion-tomato gravies, roasted cashew bases, and pure malai with bold punjabi tadka flavors.',
-    image: '/assets/kaju_paneer.jpg',
+    image: '/assets/kaju_paneer.webp',
     shape: 'handi',
     badge: 'Punjabi Tadka',
     dishes: [
@@ -50,7 +51,7 @@ const OFFERING_TILES = [
     categoryName: 'Desi Ghee Tawa Parathas (Punjab De Parathe)',
     h3: 'Golden-Crusted Ghee Roasted Stuffed Parathas',
     profile: 'Hand-stuffed whole-wheat flatbreads roasted on heavy cast-iron tawas in pure desi ghee; served with thick curd, home butter, and pickle.',
-    image: '/assets/ghee_paratha.jpg',
+    image: '/assets/ghee_paratha.webp',
     shape: 'medallion',
     badge: 'Pure Desi Ghee Tawa',
     dishes: [
@@ -71,7 +72,7 @@ const OFFERING_TILES = [
     categoryName: 'Sindhi Starters, Munchies & Street Snacks',
     h3: 'Crispy Sindhi Pakwaan, Chaats & Evening Bites',
     profile: 'Handcrafted crunchy flatbreads, crispy corn delights, and comforting evening street-style bites paired with hot chai or coolers.',
-    image: '/assets/crispy_starters_chaat.jpg',
+    image: '/assets/crispy_starters_chaat.webp',
     shape: 'jharokha',
     badge: 'Sindhi Heritage Snack',
     dishes: [
@@ -90,7 +91,7 @@ const OFFERING_TILES = [
     categoryName: 'Desi Chinese, Breads & Royal Desserts',
     h3: 'Wok Comfort, Fluffy Rices & Traditional Sweets',
     profile: 'Wok-tossed comforting rices paired with ancient wholesome desserts cooked in organic jaggery and pure ghee.',
-    image: '/assets/gulab_jamun_dessert.jpg',
+    image: '/assets/gulab_jamun_dessert.webp',
     shape: 'handi',
     badge: 'Jaggery Caramelized Dessert',
     dishes: [
@@ -107,8 +108,10 @@ const OFFERING_TILES = [
   }
 ];
 
-export default function OfferingsSection({ onSelectCategory }) {
+export default function OfferingsSection() {
   const [selectedTile, setSelectedTile] = useState(null);
+  const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
 
   const handleTileClick = (tile) => {
     setSelectedTile(tile);
@@ -116,37 +119,41 @@ export default function OfferingsSection({ onSelectCategory }) {
 
   const handleGoToMenu = (categoryId) => {
     setSelectedTile(null);
-    if (onSelectCategory) {
-      onSelectCategory(categoryId);
+    const menuEl = document.getElementById('menu');
+    if (menuEl) {
+      setSearchParams(categoryId && categoryId !== 'all' ? { category: categoryId } : {}, {
+        replace: true,
+      });
+      menuEl.scrollIntoView({ behavior: 'smooth' });
+      return;
     }
-    const el = document.getElementById('menu');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    navigate(`/menu?category=${encodeURIComponent(categoryId)}`);
   };
 
   return (
-    <section id="offerings" className="py-20 px-4 md:px-8 bg-kaka-cream relative overflow-hidden">
+    <section id="offerings" className="py-24 px-4 md:px-8 bg-kaka-cream relative overflow-hidden">
       {/* Decorative Rajasthani jaali overlay */}
       <div className="absolute inset-0 bg-jaali-light opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-kaka-ochre/20 text-kaka-charcoal text-xs font-serif font-bold uppercase tracking-wider border border-kaka-gold/50 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-kaka-terracotta" />
             <span>5 Polymorphic Culinary Pillars</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-kaka-charcoal tracking-tight">
-            What We Offer: <span className="text-kaka-terracotta">A Royal Spread</span>
+            What We Offer: <span className="text-kaka-terracotta">North Indian &amp; Royal Rajasthani Spread</span>
           </h2>
 
-          <p className="text-sm md:text-base text-kaka-charcoal/80">
+          <p className="text-sm md:text-base text-kaka-charcoal/80 leading-relaxed">
             Explore our curated spreads of authentic Marwari delicacies, Punjab de parathe, crisp Sindhi munchies, and caramelized royal desserts.
           </p>
         </div>
 
         {/* 5 Category Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           {OFFERING_TILES.map((tile, idx) => (
             <motion.div
               key={tile.id}
@@ -154,40 +161,40 @@ export default function OfferingsSection({ onSelectCategory }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`bg-kaka-parchment/60 rounded-3xl p-6 border-2 border-kaka-gold/50 shadow-royal hover:shadow-royal-hover transition-all flex flex-col justify-between group ${
+              className={`bg-kaka-parchment/60 rounded-3xl p-7 border-2 border-kaka-gold/50 shadow-royal hover:shadow-royal-hover transition-all flex flex-col justify-between group ${
                 idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''
               }`}
             >
               <div>
                 {/* Polymorphic Food Frame inside each tile */}
-                <div className="mb-5">
+                <div className="mb-6">
                   <PolymorphicFoodFrame
                     src={tile.image}
-                    alt={tile.categoryName}
+                    alt={`${tile.categoryName} at Kaka Cafe Yelahanka, Bengaluru`}
                     shape={tile.shape}
                     badgeText={tile.badge}
                     aspectRatio="aspect-[16/10]"
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <span className="text-[11px] font-serif font-bold uppercase tracking-widest text-kaka-terracotta">
                     Pillar 0{idx + 1}
                   </span>
                   <h3 className="text-xl font-serif font-bold text-kaka-charcoal leading-snug group-hover:text-kaka-terracotta transition-colors">
                     {tile.categoryName}
                   </h3>
-                  <h4 className="text-xs font-serif font-semibold text-kaka-gold-dark italic">
+                  <h4 className="text-xs font-serif font-semibold text-kaka-gold-dark italic leading-relaxed">
                     {tile.h3}
                   </h4>
-                  <p className="text-xs text-kaka-charcoal/80 leading-relaxed font-sans pt-1">
+                  <p className="text-xs text-kaka-charcoal/80 leading-6 font-sans pt-1">
                     {tile.profile}
                   </p>
                 </div>
               </div>
 
               {/* Inclusions summary preview */}
-              <div className="mt-5 pt-4 border-t border-kaka-gold/30">
+              <div className="mt-6 pt-5 border-t border-kaka-gold/30">
                 <div className="flex items-center justify-between">
                   <button
                     onClick={() => handleTileClick(tile)}

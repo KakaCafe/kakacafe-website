@@ -41,7 +41,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: false,
     isMustTry: true,
-    image: '/assets/dudh_sev_tamatar.jpg',
+    image: '/assets/dudh_sev_tamatar.webp',
     dietaryNote: 'Strict Jain [J] recipe. For Vegan [V], our dairy-free Sev Tamatar is prepared with cold-pressed oil.'
   },
   {
@@ -52,7 +52,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: true,
     isMustTry: false,
-    image: '/assets/dudh_sev_tamatar.jpg',
+    image: '/assets/dudh_sev_tamatar.webp',
     dietaryNote: 'Naturally 100% plant-based Vegan [V] and Strict Jain [J] friendly.'
   },
   {
@@ -85,7 +85,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: false,
     isMustTry: true,
-    image: '/assets/kaju_paneer.jpg',
+    image: '/assets/kaju_paneer.webp',
     dietaryNote: 'Strict Jain [J] available without onion-garlic.'
   },
   {
@@ -96,7 +96,7 @@ export const MENU_ITEMS = [
     isJain: false,
     isVegan: false,
     isMustTry: false,
-    image: '/assets/kaju_paneer.jpg'
+    image: '/assets/kaju_paneer.webp'
   },
   {
     id: 'pan-3',
@@ -227,17 +227,6 @@ export const MENU_ITEMS = [
     dietaryNote: 'Yellow lentils sautéed with onions & tomatoes; available in Jain [J] and Vegan [V].'
   },
   {
-    id: 'pan-16',
-    name: 'Executive Thali Combo',
-    category: 'paneer_curry',
-    description: 'A wholesome meal comprising one vegetable curry, one dal, fragrant rice, two soft rotis, crispy papad, and a sweet.',
-    isJain: true,
-    isVegan: true,
-    isMustTry: false,
-    image: '/assets/royal_thali_spread.webp',
-    dietaryNote: 'Wholesome platter; available in Strict Jain [J] and Vegan [V] (dairy-free).'
-  },
-  {
     id: 'pan-17',
     name: 'Ghee Roti',
     category: 'paneer_curry',
@@ -267,7 +256,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: false,
     isMustTry: true,
-    image: '/assets/cheese_paratha_melt.jpg',
+    image: '/assets/cheese_paratha_melt.webp',
     dietaryNote: 'Melty cheese filling; available in Strict Jain [J].'
   },
   {
@@ -278,7 +267,7 @@ export const MENU_ITEMS = [
     isJain: false,
     isVegan: true,
     isMustTry: false,
-    image: '/assets/ghee_paratha.jpg',
+    image: '/assets/ghee_paratha.webp',
     dietaryNote: 'Spiced garden vegetable stuffing; available Vegan [V] with plant-based oil roast.'
   },
   {
@@ -371,7 +360,7 @@ export const MENU_ITEMS = [
     isJain: false,
     isVegan: true,
     isMustTry: true,
-    image: '/assets/dal_pakwaan.jpg',
+    image: '/assets/dal_pakwaan.webp',
     dietaryNote: 'Handcrafted crispy flatbreads with tempered chana dal; 100% Vegan [V] friendly.'
   },
   {
@@ -561,7 +550,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: true,
     isMustTry: true,
-    image: '/assets/shahi_gurari.jpg',
+    image: '/assets/shahi_gurari.webp',
     dietaryNote: 'Ancient dessert with jaggery & crushed nuts; available Vegan [V] with plant-based oil roast.'
   },
   {
@@ -572,7 +561,7 @@ export const MENU_ITEMS = [
     isJain: true,
     isVegan: true,
     isMustTry: false,
-    image: '/assets/shahi_gurari.jpg',
+    image: '/assets/shahi_gurari.webp',
     dietaryNote: 'Traditional jaggery sweet flatbread; available Vegan [V] with plant-based oil roast.'
   },
   {
